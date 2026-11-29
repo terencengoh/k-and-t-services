@@ -35,9 +35,10 @@ The form’s hidden `_next` field returns visitors to `https://terencengoh.githu
 
 These are marked in HTML comments on the pages as well. Do not invent them into the public copy until they are confirmed.
 
-1. Confirm that `(202) 821-8165` and `terencenjeck52@gmail.com` are the phone and inbox that should be public. The email is a personal Gmail. Replace it in the footer, contact page, form `action`, and structured data if a business address should be used instead.
+Confirmed: the business phone is `(202) 821-8165`. Terence Ngoh’s About-page biography is also confirmed: SAFe Agilist, Certified ScrumMaster (CSM), a Bachelor of Science in Computer Science from the University of Buea, more than six years as a Scrum Master and in Agile delivery, and delivery work with Costco, CAVA, U.N. Bank, and CVS Health. Spell the bank exactly `U.N. Bank`.
+
+1. Confirm that `terencenjeck52@gmail.com` is the inbox that should be public. It is a personal Gmail. Replace it in the footer, contact page, form `action`, and structured data if a business address should be used instead.
 2. Activate FormSubmit from the confirmation email, or the contact form will not deliver messages. The mailto link still works without that step.
 3. Confirm [the Facebook profile](https://www.facebook.com/profile.php?id=61582597083300) is the official page. Do not link `ktechservces.com`. That domain is listed on the Facebook page and looks like a typo.
 4. Add a street address only if one should be published. The site lists service areas and does not list a street.
-5. Confirm any biography to publish on the About page. A previous draft named a SAFe Agilist certification, a computer science degree from the University of Buea, more than eight years as a Scrum Master, and work with Costco, CAVA, “U.N. Bank,” and CVS Health. Those lines were removed because they were not verified here, and “U.N. Bank” does not match a known company name. Do not guess a correction.
-6. Add prices, hours, testimonials, or client names only when you have the real wording.
+5. Add prices, hours, or testimonials only when you have the real wording. Do not add client or employer names beyond Costco, CAVA, U.N. Bank, and CVS Health unless Terence confirms them.
