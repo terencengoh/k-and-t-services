@@ -49,21 +49,31 @@
       audit: "Free sales-presence audit",
       website: "Website design",
       websites: "Website design",
-      seo: "Local SEO",
-      "local-growth": "Local SEO",
-      local: "Local SEO",
-      ads: "Online advertising",
-      advertising: "Online advertising",
-      tech: "Tech and operations help",
-      operations: "Tech and operations help",
-      "problem-solving": "Tech and operations help"
+      marketing: "Marketing consulting",
+      seo: "Marketing consulting",
+      "local-growth": "Marketing consulting",
+      local: "Marketing consulting",
+      ads: "Marketing consulting",
+      advertising: "Marketing consulting",
+      management: "Business management consulting",
+      tech: "Business management consulting",
+      operations: "Business management consulting",
+      "problem-solving": "Business management consulting"
     };
     if (service && serviceMap[requested]) {
       service.value = serviceMap[requested];
     }
 
+    var button = form.querySelector('button[type="submit"]');
+    var defaultLabel = button ? button.textContent : "Send message";
+
+    window.addEventListener("pageshow", function () {
+      if (!button) return;
+      button.disabled = false;
+      button.textContent = defaultLabel;
+    });
+
     form.addEventListener("submit", function () {
-      var button = form.querySelector('button[type="submit"]');
       if (!form.checkValidity()) return;
       if (button) {
         button.disabled = true;
@@ -71,8 +81,7 @@
       }
       var status = document.getElementById("form-status");
       if (status) {
-        status.hidden = false;
-        status.textContent = "Sending your message. You will be redirected after it is submitted.";
+        status.textContent = "Sending your message. You will leave this page after it is submitted.";
       }
     });
   }
