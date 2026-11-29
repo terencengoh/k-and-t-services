@@ -1,6 +1,6 @@
 # K&T Services website
 
-Static site for K&T Services LLC, Terence Ngoh's small-business practice. The public pages cover website design, marketing consulting, and business management consulting for the Austin, Texas metro and for Washington, DC, Maryland, and Virginia.
+Static site for K&T Services LLC, Terence Ngoh's small-business practice. The public pages cover website design, marketing consulting, and business management consulting for small businesses across the United States. The practice is remote-first. No street address is published.
 
 ## Pages
 
