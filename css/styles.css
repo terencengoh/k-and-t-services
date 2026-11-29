@@ -1,5 +1,6 @@
-/* K&T Tech Services — shared styles */
+/* K&T Services — shared styles */
 :root {
+  color-scheme: light;
   --ink: #1a1714;
   --ink-soft: #3d3832;
   --muted: #5c564e;
@@ -7,6 +8,7 @@
   --paper: #fffcf7;
   --sand: #e7dfd2;
   --line: #d6cdbf;
+  --field-border: #6e675d;
   --accent: #8e3b16;
   --accent-hover: #6f2c10;
   --accent-soft: #f4e5d8;
@@ -300,6 +302,12 @@ p:last-child {
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+.site-nav a.header-cta,
+.site-nav a.header-cta:hover {
+  color: #fff;
+  box-shadow: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -336,7 +344,7 @@ p:last-child {
 .btn-secondary {
   background: var(--paper);
   color: var(--ink);
-  border-color: #b6ac9e;
+  border-color: var(--field-border);
 }
 
 .btn-secondary:hover {
@@ -391,16 +399,34 @@ main {
 }
 
 .hero-art {
+  margin: 0;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 0.25rem);
-  padding: 1.25rem 1.1rem 1rem;
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow);
 }
 
-.hero-art svg {
+.hero-art img,
+.service-photo,
+.about-photo,
+.card-photo {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.service-photo,
+.about-photo {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  margin: 0 0 1.15rem;
+}
+
+.page-hero h1 {
+  max-width: 14em;
 }
 
 .page-hero {
@@ -408,8 +434,9 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.page-hero h1 {
-  max-width: 18ch;
+.service-block,
+:target {
+  scroll-margin-top: calc(var(--header-h) + 0.85rem);
 }
 
 /* Sections */
@@ -451,19 +478,46 @@ main {
 /* Cards and grids */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
+}
+
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.area-list li {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  font-weight: 650;
+  font-size: 0.95rem;
 }
 
 .card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.4rem 1.3rem 1.35rem;
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow-soft);
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.3rem 1.35rem;
 }
 
 .band .card {
@@ -573,6 +627,13 @@ main {
 }
 
 /* About */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
 .approach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -666,9 +727,14 @@ textarea {
   font: inherit;
   color: var(--ink);
   background: var(--cream);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   border-radius: 0.65rem;
   padding: 0.7rem 0.8rem;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 input:hover,
@@ -705,7 +771,7 @@ textarea {
   margin: 0.85rem 0 0;
 }
 
-.form-status[hidden] {
+.form-status:empty {
   display: none;
 }
 
@@ -855,7 +921,19 @@ textarea {
   color: var(--ink-soft);
 }
 
-@media (max-width: 600px) {
+.faq-list summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 980px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
   .card-grid {
     grid-template-columns: 1fr;
   }
@@ -868,6 +946,7 @@ textarea {
   .service-block,
   .contact-grid,
   .approach-grid,
+  .about-layout,
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -878,7 +957,9 @@ textarea {
 
   .hero-art {
     order: -1;
-    max-width: 28rem;
+    width: 100%;
+    max-width: 36rem;
+    justify-self: center;
   }
 
   .service-block {
@@ -887,7 +968,7 @@ textarea {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 980px) {
   .nav-toggle {
     display: inline-flex;
     margin-left: auto;
@@ -923,6 +1004,9 @@ textarea {
 
   .header-cta {
     width: 100%;
+    border-bottom: 0;
+    margin-top: 0.35rem;
+    text-align: center;
   }
 
   .wordmark small {
@@ -941,6 +1025,10 @@ textarea {
   .nav-toggle-bars::after {
     transition: none;
   }
+}
+
+.band-ink :focus-visible {
+  outline-color: #f3eee5;
 }
 
 @media (prefers-contrast: more) {
